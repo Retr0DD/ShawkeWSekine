@@ -1,50 +1,165 @@
-# Welcome to your Expo app 👋
+Table of Contents
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+  1.  Project Overview
 
-## Get started
+  2.  Prerequisites
 
-1. Install dependencies
+  3.  Installation
 
-   ```bash
-   npm install
-   ```
+  4.  Configuration
 
-2. Start the app
+  5.  Running the App
 
-   ```bash
-    npx expo start
-   ```
+  6.  Notes on Dependencies
 
-In the output, you'll find options to open the app in a
+1. Project Overview
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+This repository contains the front-end of Shawke w Sekine, a React Native mobile application (built with Expo) for sharing recipes, viewing feeds, and social interactions (likes, comments, follows). Users authenticate via JWT, which is stored securely on the device.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+2. Prerequisites
 
-## Get a fresh project
+Before you begin, ensure you have the following installed on your local machine:
 
-When you're ready, run:
+    Node.js (v16 or later) and npm (v8 or later)
+    Download/install from https://nodejs.org/
 
-```bash
-npm run reset-project
-```
+    Expo CLI
+    Install globally if not already:
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+npm install --global expo-cli
 
-## Learn more
+Git (for cloning the repository)
 
-To learn more about developing your project with Expo, look at the following resources:
+A physical device or simulator/emulator (Android or iOS) to run the Expo app.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. Installation
 
-## Join the community
+cd shawkewsekine
 
-Join our community of developers creating universal apps.
+Install dependencies
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+npm install
+
+This will install all packages listed under dependencies and devDependencies in package.json.
+
+Verify installation
+You should see the following (at minimum) among others:
+
+    expo@53.0.9
+    react@19.0.0
+    react-native@0.79.2
+    axios@1.7.5
+    expo-image-picker@~16.1.4
+    expo-secure-store@~14.2.3
+
+4. Configuration
+
+    Set API base URL
+    In lib/apiClient.js, verify that BASE_URL points to your running back-end server. For example:
+
+export const BASE_URL = "http://192.168.0.108:3000";(line 4)
+
+    If you’re using an Android emulator, replace localhost with 10.0.2.2.
+
+    If you’re on a physical device, use your computer’s LAN IP (e.g., 192.168.x.x).
+
+Change IP address in API base URL on line 29 in Sign-up.jsx page to local development device IP address
+
+Ensure any native modules are installed
+
+    expo-image-picker for gallery access
+
+    expo-secure-store for JWT storage
+    These were added automatically via npm install, but if you face issues, run:
+
+    expo install expo-image-picker expo-secure-store
+
+5. Running the App
+
+    Start the back-end server (see the Back-End README for details). Make sure it is running and accessible at the BASE_URL you configured above.
+
+    Launch Expo
+
+    npx expo start -c
+
+    This opens the Expo Dev Tools in your browser.
+
+    Run on a simulator or device
+
+        iOS Simulator: Press i in the terminal (macOS only).
+
+        Android Emulator: Press a in the terminal (must have an AVD running).
+
+        Physical Device: Scan the QR code with the Expo Go app (iOS or Android).
+
+    Verify
+    Once the app loads, you should see the sign-in screen. If the back-end is running, you can register/login and navigate through the tabs (Home, Create, Profile).
+
+
+6. Notes on Dependencies
+
+Below is a summary of all major dependencies listed in package.json:
+
+    Core Framework
+
+        expo (v53.0.9)
+
+        react (v19.0.0)
+
+        react-native (v0.79.2)
+
+    Navigation & Routing
+
+        expo-router (~5.0.7)
+
+        react-native-gesture-handler (~2.24.0)
+
+        react-native-reanimated (~3.17.4)
+
+        react-native-screens (~4.10.0)
+
+    UI & Styling
+
+        nativewind (^2.0.11) (Tailwind integration)
+
+        tailwindcss (v3.3.2) (Dev only)
+
+    State & Context
+
+        @types/react (~19.0.10)
+
+        typescript (~5.8.3)
+
+    HTTP & API
+
+        axios (^1.7.5)
+
+    Authentication & Storage
+
+        expo-secure-store (~14.2.3)
+
+        expo-auth-session (not used, if present remove)
+
+    Native Modules
+
+        expo-image-picker (~16.1.4)
+
+        expo-document-picker (~13.1.5)
+
+        expo-av (~15.1.4)
+
+        expo-constants (~17.1.6)
+
+        expo-device (~7.1.4)
+
+    Back-end Library (for testing)
+
+        express (^4.19.2)
+
+        cors (^2.8.5)
+
+        mysql (^2.18.1)
+
+        mysql2 (^3.11.0)
+
+        nodemon (^3.1.4) (used if running full stack in the same folder)
